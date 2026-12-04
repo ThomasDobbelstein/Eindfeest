@@ -12,7 +12,7 @@ def list_resources():
     return ports
 
 
-class ArduinoVISADevice:
+class ArduinoVISADevice_ontvanger:
     """Class which communicates with arduino
 
     Within this class there are possibilities to set the output channel on a certain voltage,
@@ -40,10 +40,11 @@ class ArduinoVISADevice:
         """
         self.device.query(f"OUT:CH0 {value}")
 
-    def get_output_value(self):
+    def get_input_adc(self):
         """gets output value from arduino"""
         return int(self.device.query("MEAS:CH2?"))
 
 
-test = ArduinoVISADevice("ASRL/dev/cu.usbmodem1101::INSTR")
+test = ArduinoVISADevice_ontvanger("ASRL/dev/cu.usbmodem1101::INSTR")
 test.set_output_value(1000)
+print(test.get_input_adc())
