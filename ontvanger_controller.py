@@ -31,20 +31,8 @@ class ArduinoVISADevice_ontvanger:
         self.device = rm.open_resource(
             port, read_termination="\r\n", write_termination="\n"
         )
-
-    def set_output_value(self, value):
-        """Set output in ADC value on channnel 0
-
-        Args:
-            value (int): ADC value
-        """
-        self.device.query(f"OUT:CH0 {value}")
+        self.device.query("OUT:CH0 1000")
 
     def get_input_adc(self):
         """gets output value from arduino"""
         return int(self.device.query("MEAS:CH2?"))
-
-
-test = ArduinoVISADevice_ontvanger("ASRL/dev/cu.usbmodem1101::INSTR")
-test.set_output_value(1000)
-print(test.get_input_adc())
