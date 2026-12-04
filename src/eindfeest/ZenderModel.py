@@ -42,7 +42,11 @@ class SendMorse:
 
 
 doemaarja = SendMorse()
-doemaarja.long_signal()
+doemaarja.short_signal()
+doemaarja.Break()
+doemaarja.short_signal()
+doemaarja.Break()
+doemaarja.short_signal()
 doemaarja.Break()
 doemaarja.short_signal()
 doemaarja.Uit()
