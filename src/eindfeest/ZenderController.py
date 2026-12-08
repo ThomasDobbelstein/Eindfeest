@@ -6,8 +6,6 @@ def list_resources():
     ports = rm.list_resources()
     print(ports)    
 
-list_resources()
-
 class ArduinoVISADevice:
 
     def __init__(self, port):
